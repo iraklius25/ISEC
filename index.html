@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISEC LLC — Information Security & Compliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0f1e;
+    --ink-2: #2d3450;
+    --ink-3: #5a627a;
+    --paper: #f5f4f0;
+    --paper-2: #edecea;
+    --accent: #c8f043;
+    --accent-2: #1a2fff;
+    --white: #ffffff;
+    --border: rgba(10,15,30,0.1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(245,244,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent-2); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-3);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--paper) !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 2rem;
+    font-weight: 500 !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--accent-2) !important; color: var(--white) !important; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 3rem 6rem 4rem;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+  .hero-tag::before { content: '●'; font-size: 0.5rem; }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent-2);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--ink-3);
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.85rem 2.2rem;
+    border-radius: 2rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--accent-2); transform: translateY(-2px); }
+  .btn-secondary {
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.85rem 1.5rem;
+    border: 1.5px solid var(--border);
+    border-radius: 2rem;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .hero-right {
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 4rem 3rem;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(200,240,67,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,240,67,0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-shield {
+    position: relative; z-index: 2;
+    text-align: center;
+  }
+  .shield-icon {
+    width: 180px; height: 200px;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+  .shield-icon svg { width: 100%; height: 100%; }
+  .hero-stat-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    max-width: 340px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+  .stat-card:first-child { grid-column: span 2; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    letter-spacing: 0.03em;
+  }
+
+  /* SECTION BASE */
+  section { padding: 7rem 4rem; }
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--ink-3);
+    font-weight: 300;
+    max-width: 540px;
+    line-height: 1.7;
+  }
+
+  /* SERVICES */
+  #services { background: var(--white); }
+  .services-header { margin-bottom: 4rem; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .service-card {
+    background: var(--white);
+    padding: 2.5rem;
+    transition: background 0.25s;
+    position: relative;
+  }
+  .service-card:hover { background: var(--paper); }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--ink);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .service-icon svg { width: 24px; height: 24px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--ink-3);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .service-arrow {
+    position: absolute; bottom: 2rem; right: 2rem;
+    width: 32px; height: 32px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .service-card:hover .service-arrow { opacity: 1; }
+  .service-arrow svg { width: 14px; height: 14px; stroke: var(--ink); fill: none; stroke-width: 2; }
+
+  /* COMPLIANCE STRIP */
+  .compliance-strip {
+    background: var(--ink);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; gap: 3rem; flex-wrap: wrap;
+  }
+  .compliance-strip-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    white-space: nowrap;
+  }
+  .compliance-badges {
+    display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+  }
+  .compliance-badge {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.8);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 0.5rem 1.1rem;
+    border-radius: 2rem;
+  }
+  .compliance-badge.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--paper);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .about-visual {
+    background: var(--ink);
+    border-radius: 20px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-grid-bg {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(200,240,67,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,240,67,0.06) 1px, transparent 1px);
+    background-size: 30px 30px;
+    border-radius: 20px;
+  }
+  .about-pillars {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .pillar {
+    display: flex; align-items: center; gap: 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+  }
+  .pillar-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .pillar-text { font-size: 0.9rem; color: rgba(255,255,255,0.8); font-weight: 400; }
+  .about-content .section-sub { margin-bottom: 2rem; }
+  .about-list { list-style: none; }
+  .about-list li {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--ink-2);
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .about-list li::before {
+    content: '→';
+    color: var(--accent-2);
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* WHY US */
+  #why { background: var(--white); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+  .why-card {
+    padding: 2rem 1.5rem;
+    border-top: 2px solid var(--accent);
+  }
+  .why-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--paper-2);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .why-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .why-card p {
+    font-size: 0.88rem;
+    color: var(--ink-3);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--ink); }
+  #contact .section-tag { color: var(--accent); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-sub { color: rgba(255,255,255,0.5); margin-bottom: 3rem; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white);
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--accent);
+  }
+  .form-group select option { background: var(--ink); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--ink);
+    padding: 0.9rem 2.5rem;
+    border-radius: 2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: transform 0.15s, opacity 0.2s;
+  }
+  .btn-accent:hover { transform: translateY(-2px); opacity: 0.9; }
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+  .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .contact-item-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: rgba(200,240,67,0.1);
+    border: 1px solid rgba(200,240,67,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-item-icon svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  .contact-item-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.35); margin-bottom: 0.25rem; }
+  .contact-item-value { font-size: 0.95rem; color: rgba(255,255,255,0.85); }
+
+  /* FOOTER */
+  footer {
+    background: #060a14;
+    padding: 2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer-logo span { color: var(--accent); }
+  footer p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.25);
+  }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: rgba(255,255,255,0.7); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.7s ease both; }
+  .fade-up-1 { animation-delay: 0.1s; }
+  .fade-up-2 { animation-delay: 0.25s; }
+  .fade-up-3 { animation-delay: 0.4s; }
+  .fade-up-4 { animation-delay: 0.55s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    nav { padding: 1.25rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 5rem 2rem 3rem; }
+    .hero-right { min-height: 400px; padding: 3rem 2rem; }
+    section { padding: 5rem 2rem; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    #about { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 2rem; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .compliance-strip { padding: 2.5rem 2rem; }
+    footer { padding: 2rem; flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 640px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stat-cards { grid-template-columns: 1fr 1fr; }
+    .hero-stat-cards .stat-card:first-child { grid-column: span 2; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">IS<span>EC</span> LLC</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag fade-up">Information Security & Compliance</div>
+    <h1 class="fade-up fade-up-1">
+      Securing What<br>Matters <em>Most</em><br>to Your Business
+    </h1>
+    <p class="hero-sub fade-up fade-up-2">
+      ISEC LLC delivers expert information security consulting, risk management, and compliance services — helping organizations build resilient security postures and meet regulatory demands.
+    </p>
+    <div class="hero-actions fade-up fade-up-3">
+      <a href="#contact" class="btn-primary">Start a Consultation →</a>
+      <a href="#services" class="btn-secondary">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-grid"></div>
+    <div class="hero-shield fade-up fade-up-2">
+      <div class="hero-stat-cards">
+        <div class="stat-card">
+          <div class="stat-num">ISO/IEC</div>
+          <div class="stat-label">27001 · 27002 · 27005 Expertise</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Audit Success Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Security Advisory</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE STRIP -->
+<div class="compliance-strip">
+  <span class="compliance-strip-label">Compliance Frameworks</span>
+  <div class="compliance-badges">
+    <span class="compliance-badge active">ISO 27001</span>
+    <span class="compliance-badge">SOC 2</span>
+    <span class="compliance-badge">GDPR</span>
+    <span class="compliance-badge">PCI DSS</span>
+    <span class="compliance-badge">NIST CSF</span>
+    <span class="compliance-badge">HIPAA</span>
+    <span class="compliance-badge">CIS Controls</span>
+    <span class="compliance-badge">DORA</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-title">Comprehensive Security<br>& Compliance Services</h2>
+    <p class="section-sub">End-to-end information security services tailored to your organization's risk profile, industry, and growth stage.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Information Security Management</h3>
+      <p>Design, implement, and maintain ISO 27001-aligned Information Security Management Systems (ISMS) that protect your critical assets and demonstrate security maturity.</p>
+      <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      </div>
+      <h3>Risk Assessment & Management</h3>
+      <p>Identify, analyze, and prioritize information security risks using ISO 27005 and NIST frameworks. Build risk treatment plans that align with business objectives.</p>
+      <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <h3>Compliance & Certification</h3>
+      <p>Navigate complex regulatory landscapes — GDPR, PCI DSS, HIPAA, SOC 2, and more. We guide you from gap analysis through audit readiness and certification.</p>
+      <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      </div>
+      <h3>Security Audits & Gap Analysis</h3>
+      <p>Thorough assessment of your current security controls against industry standards. Detailed findings reports and prioritized remediation roadmaps.</p>
+      <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <h3>Security Awareness Training</h3>
+      <p>Human-centric security programs that build a culture of security awareness. Role-based training, phishing simulations, and executive briefings.</p>
+      <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/></svg>
+      </div>
+      <h3>Incident Response Planning</h3>
+      <p>Develop robust incident response plans, playbooks, and tabletop exercises. Minimize breach impact with clear detection, containment, and recovery procedures.</p>
+      <div class="service-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-grid-bg"></div>
+    <div class="about-pillars">
+      <div class="pillar"><div class="pillar-dot"></div><span class="pillar-text">Certified Information Security Professionals (CISO, CISSP, CISM)</span></div>
+      <div class="pillar"><div class="pillar-dot"></div><span class="pillar-text">ISO/IEC 27001 Lead Auditors & Lead Implementers</span></div>
+      <div class="pillar"><div class="pillar-dot"></div><span class="pillar-text">Cross-industry expertise: Finance, Healthcare, Technology, Government</span></div>
+      <div class="pillar"><div class="pillar-dot"></div><span class="pillar-text">Vendor-neutral advisory — recommendations aligned to your needs</span></div>
+      <div class="pillar"><div class="pillar-dot"></div><span class="pillar-text">Practical, implementable security strategies — not just paper compliance</span></div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-tag">About ISEC LLC</div>
+    <h2 class="section-title">Built by Security<br>Professionals, for<br>Security Challenges</h2>
+    <p class="section-sub">ISEC LLC was founded with a clear mission: make enterprise-grade information security accessible to organizations of all sizes. We combine deep technical expertise with pragmatic business sense.</p>
+    <ul class="about-list">
+      <li>Tailored security strategies, not one-size-fits-all templates</li>
+      <li>Ongoing partnership through implementation and beyond</li>
+      <li>Transparent reporting and executive-level communication</li>
+      <li>Proven methodology aligned to international standards</li>
+      <li>Rapid response and agile delivery model</li>
+    </ul>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-tag">Why ISEC LLC</div>
+  <h2 class="section-title">The ISEC Advantage</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <h4>Expert Team</h4>
+      <p>Senior consultants with 10+ years each in information security, audit, and compliance across regulated industries.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <h4>Proven Framework</h4>
+      <p>Structured methodology aligned with ISO 27001, NIST, and CIS Controls — refined across dozens of successful engagements.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <h4>Business-First</h4>
+      <p>Security that enables business growth. We balance risk reduction with operational pragmatism and cost-effectiveness.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <h4>Long-Term Partnership</h4>
+      <p>We don't disappear after delivery. Ongoing advisory retainers and continuous improvement programs keep you ahead of threats.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Get in Touch</div>
+  <h2 class="section-title">Start Your Security<br>Journey Today</h2>
+  <p class="section-sub">Tell us about your security challenges. We'll respond within one business day with a tailored approach.</p>
+  <div class="contact-grid">
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="John" required>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Smith" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Work Email</label>
+        <input type="email" placeholder="john@company.com" required>
+      </div>
+      <div class="form-group">
+        <label>Organization</label>
+        <input type="text" placeholder="Your company name">
+      </div>
+      <div class="form-group">
+        <label>Service Interest</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>Information Security Management (ISMS)</option>
+          <option>Risk Assessment & Management</option>
+          <option>Compliance & Certification</option>
+          <option>Security Audit & Gap Analysis</option>
+          <option>Security Awareness Training</option>
+          <option>Incident Response Planning</option>
+          <option>General Inquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Briefly describe your security needs or challenges..."></textarea>
+      </div>
+      <button type="submit" class="btn-accent">Send Message →</button>
+    </form>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Company</div>
+          <div class="contact-item-value">ISEC LLC</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value">info@isecllc.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Response Time</div>
+          <div class="contact-item-value">Within 1 business day</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Availability</div>
+          <div class="contact-item-value">Mon – Fri, 09:00 – 18:00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">IS<span>EC</span> LLC</div>
+  <p>© 2026 ISEC LLC. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-accent');
+  btn.textContent = 'Message Sent ✓';
+  btn.style.background = '#1a2fff';
+  btn.style.color = '#fff';
+  setTimeout(() => {
+    btn.textContent = 'Send Message →';
+    btn.style.background = '';
+    btn.style.color = '';
+    e.target.reset();
+  }, 3000);
+}
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>

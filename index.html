@@ -214,6 +214,37 @@
     line-height: 1.7;
   }
 
+  /* VIDEO */
+  #secureops { background: var(--paper); }
+  .video-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .video-card { min-width: 0; }
+  .video-wide { grid-column: 1 / -1; max-width: 1000px; }
+  .video-card video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: var(--ink);
+    border-radius: 16px;
+  }
+  .video-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 1.25rem 0 0.35rem;
+  }
+  .video-card p {
+    font-size: 0.9rem;
+    color: var(--ink-3);
+    line-height: 1.7;
+  }
+
   /* SERVICES */
   #services { background: var(--white); }
   .services-header { margin-bottom: 4rem; }
@@ -495,6 +526,7 @@
     .hero-right { min-height: 400px; padding: 3rem 2rem; }
     section { padding: 5rem 2rem; }
     .services-grid { grid-template-columns: 1fr 1fr; }
+    .video-grid { grid-template-columns: 1fr; }
     #about { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 2rem; }
     .why-grid { grid-template-columns: 1fr 1fr; }
     .contact-grid { grid-template-columns: 1fr; }
@@ -555,6 +587,23 @@
           <div class="stat-label">Security Advisory</div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="secureops">
+  <div class="section-tag">Our Platform</div>
+  <h2 class="section-title">See SecureOps in Action</h2>
+  <p class="section-sub">SecureOps brings security, risk and compliance into one platform, on your own servers.</p>
+  <div class="video-grid">
+    <div class="video-card video-wide">
+      <video controls playsinline preload="none" width="1280" height="720" poster="/assets/secureops-iso27001-certification-poster.jpg" aria-label="SecureOps video: ISO 27001 certification walkthrough">
+        <source src="/assets/secureops-iso27001-certification-en-web.mp4" type="video/mp4">
+        <a href="/assets/secureops-iso27001-certification-en-web.mp4">Download the video</a>
+      </video>
+      <h3>ISO 27001 Certification, Step by Step</h3>
+      <p>From the first day to the certificate: steering committee, policy, Statement of Applicability, internal audit, management review and the certification audit. 8:54</p>
     </div>
   </div>
 </section>
@@ -804,6 +853,12 @@ function handleSubmit(e) {
     e.target.reset();
   }, 3000);
 }
+
+// Only one video plays at a time
+const videos = document.querySelectorAll('.video-card video');
+videos.forEach(v => v.addEventListener('play', () => {
+  videos.forEach(other => { if (other !== v) other.pause(); });
+}));
 
 // Smooth scroll for nav links
 document.querySelectorAll('a[href^="#"]').forEach(a => {
